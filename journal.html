@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal — Lucent</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f7;--ink:#0d1622;--mute:#6b7785;--line:#dde3ea;--aq:#43c6de;--aq2:#bfeef7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(13,22,34,.06)}
+.logo{font-family:"Instrument Serif",Georgia,serif;font-size:30px;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 18%,var(--aq) 45%,#0b2a3a 100%)}
+.back{font-size:14px;border:1px solid rgba(13,22,34,.2);border-radius:999px;padding:10px 18px}
+.eyebrow{font:12px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(64px,10vw,150px);line-height:.9;letter-spacing:-.025em;margin:18px 0 0}
+.head{padding:90px 0 60px;border-bottom:1px solid var(--line)}
+.filters{display:flex;gap:8px;margin-top:30px}
+.filters span{padding:8px 16px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+.filters span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:50px 0 200px}
+.post{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.post .img{aspect-ratio:4/3;background:radial-gradient(circle at 50% 55%,#7fe0ef 0 10%,#1b6f8a 26%,#0b2a3a 40%,#f1f4f6 41%,#e6ecef 70%)}
+.post .body{padding:22px}
+.post h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;line-height:1.05;margin:10px 0 0}
+.empty{border-radius:22px;border:1px dashed var(--line);min-height:340px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><a class="logo" href="index.html"><i></i>Lucent</a><a class="back" href="index.html">← Back home</a></div>
+  <div class="head">
+    <div class="eyebrow">Journal</div>
+    <h1>Notes on seeing.</h1>
+    <div class="filters"><span class="on">All</span><span>Eye care</span><span>Science</span><span>Stories</span></div>
+  </div>
+  <div class="grid">
+    <a class="post" href="#">
+      <div class="img"></div>
+      <div class="body"><div class="eyebrow">Eye care · 4 min</div><h3>How long can you really wear a daily lens?</h3></div>
+    </a>
+    <div class="empty"></div>
+    <div class="empty"></div>
+  </div>
+</div>
+</body>
+</html>

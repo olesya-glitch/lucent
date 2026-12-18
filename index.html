@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucent — Contact lenses</title>
+<meta name="claude:search" content="Lucent, a light airy contact-lens brand site. Scrolling zooms into a human eye, then a lens splits into its four layers. Feature cards, a product card, journal and store finder pages. Practice build for QA testing with planted bugs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f7;--ink:#0d1622;--mute:#6b7785;--line:#dde3ea;--aq:#43c6de;--aq2:#bfeef7;--deep:#0b2a3a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;backdrop-filter:blur(14px);background:rgba(243,245,247,.72);border-bottom:1px solid rgba(13,22,34,.06)}
+.nav .wrap{display:flex;align-items:center;height:72px;gap:56px;overflow:hidden}
+.logo{font-family:"Instrument Serif",Georgia,serif;font-size:30px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;flex:none}
+.logo i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 18%,var(--aq) 45%,var(--deep) 100%);display:inline-block}
+.nav ul{display:flex;gap:44px;list-style:none;margin:0;padding:0;white-space:nowrap;flex:none}
+.nav ul a{font-size:15px;color:#2b3745;transition:color .2s}
+.nav ul a:hover{color:var(--aq)}
+.nav .right{display:flex;gap:14px;align-items:center;margin-left:auto;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap;transition:background .25s,color .25s,transform .25s}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--deep)}
+.btn-line{border:1px solid rgba(13,22,34,.2)}
+.btn-line:hover{background:#fff}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(13,22,34,.15);margin-left:auto}
+.burger span{display:block;width:16px;height:1.5px;background:var(--ink);margin:4px auto}
+@media (max-width:640px){
+  .nav ul,.nav .right{display:none}
+  .burger{display:block}
+  .nav.open ul{display:flex;flex-direction:column;position:fixed;top:72px;left:0;right:0;background:var(--bg);padding:24px 32px;gap:18px;border-bottom:1px solid var(--line)}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:140px 0 56px;overflow:hidden}
+.hero .glow{position:absolute;width:900px;height:900px;right:-240px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(67,198,222,.28),rgba(67,198,222,0) 65%);filter:blur(10px);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-120px,80px) scale(1.1)}}
+.eyebrow{font:12px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.hero h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(64px,10.5vw,168px);line-height:.92;letter-spacing:-.025em;margin:22px 0 0;max-width:12ch}
+.hero h1 em{color:var(--aq);font-style:italic}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:48px}
+.hero p.lead{max-width:440px;font-size:18px;color:#3b4755;margin:0}
+.hero .reveal{opacity:0;transform:translateY(24px);animation:up 1s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .reveal:nth-child(2){animation-delay:.12s}.hero .reveal:nth-child(3){animation-delay:.24s}
+@keyframes up{to{opacity:1;transform:none}}
+.scroll-down{display:flex;align-items:center;gap:10px;font-size:15px}
+.scroll-down .s1{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:.02em}
+.scroll-down .s2{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:19px}
+.scroll-down .dot{width:42px;height:42px;border-radius:50%;border:1px solid rgba(13,22,34,.2);display:grid;place-items:center}
+.scroll-down .dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+@media (max-width:640px){
+  .hero{min-height:620px;height:100svh}
+  .hero .wrap{overflow:hidden}
+  .hero h1{font-size:78px;white-space:nowrap;max-width:none}
+  .hero p.lead{white-space:nowrap;font-size:19px}
+  .hero .row{flex-direction:column;align-items:flex-start;gap:28px}
+}
+
+/* ---------- zoom / layers ---------- */
+.zoom{height:520vh;position:relative;background:var(--bg)}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.eye-wrap{position:absolute;inset:0;display:grid;place-items:center;will-change:transform,opacity}
+.eye-wrap svg{width:min(980px,120vw);height:auto;display:block}
+.stage .cap{position:absolute;left:32px;bottom:40px;max-width:360px;transition:opacity .4s}
+.stage .cap h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:44px;line-height:1;margin:12px 0 10px}
+.stage .cap p{margin:0;color:var(--mute)}
+.counter{position:absolute;right:32px;bottom:40px;font:12px "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.1em}
+.iris-bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#0f3346 0,#06141d 70%);opacity:0}
+.lens{position:absolute;inset:0;display:grid;place-items:center;perspective:1400px;opacity:0;pointer-events:none}
+.lens .stack{position:relative;width:min(440px,70vw);height:min(440px,70vw);transform-style:preserve-3d;transform:rotateX(62deg) rotateZ(-18deg)}
+.layer{position:absolute;inset:0;border-radius:50%;transform-style:preserve-3d;will-change:transform}
+.layer.l1{background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.55),rgba(191,238,247,.18) 60%,rgba(255,255,255,.35) 100%);border:1px solid rgba(255,255,255,.7);box-shadow:0 0 60px rgba(191,238,247,.35)}
+.layer.l2{background:radial-gradient(circle,rgba(67,198,222,.75),rgba(67,198,222,.35) 70%,rgba(67,198,222,.6));border:1px solid rgba(191,238,247,.8)}
+.layer.l3{background:repeating-radial-gradient(circle,rgba(255,214,120,.55) 0 2px,rgba(255,214,120,.12) 2px 9px);border:1px solid rgba(255,214,120,.8)}
+.layer.l4{background:radial-gradient(circle,rgba(255,255,255,0) 78%,rgba(255,255,255,.9) 79%,rgba(191,238,247,.5) 100%);border:1px solid #fff}
+.tags{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;right:max(32px,6vw);display:flex;align-items:center;gap:14px;color:#dff6fb;opacity:0;transform:translateX(20px);transition:opacity .5s,transform .5s}
+.tag.on{opacity:1;transform:none}
+.tag b{font:11px "JetBrains Mono",monospace;color:var(--aq);letter-spacing:.1em}
+.tag span{font-family:"Instrument Serif",Georgia,serif;font-size:26px}
+.tag small{display:block;font-size:13px;color:#8fb3c2;max-width:240px}
+.tag:nth-child(1){top:22%}.tag:nth-child(2){top:38%}.tag:nth-child(3){top:54%}.tag:nth-child(4){top:70%}
+@media (max-width:760px){.tag{right:20px;left:auto}.tag small{display:none}.tag span{font-size:20px}}
+
+/* ---------- features ---------- */
+section.pad{padding:140px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
+.sec-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,5.5vw,84px);line-height:.95;letter-spacing:-.02em;margin:14px 0 0;max-width:13ch}
+.sec-head p{max-width:380px;color:var(--mute);margin:0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;cursor:pointer;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}
+.card::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-120px;top:-120px;background:radial-gradient(circle,var(--aq2),transparent 70%);opacity:.0;transition:opacity .45s,transform .6s}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(11,42,58,.35);border-color:var(--aq2)}
+.card:hover::before{opacity:1;transform:scale(1.3)}
+.card .num{font:12px "JetBrains Mono",monospace;color:var(--mute)}
+.card .ic{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .45s,background .45s}
+.card:hover .ic{transform:rotate(-30deg) scale(1.08);background:var(--aq2)}
+.card h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:32px;line-height:1;margin:0 0 8px}
+.card p{margin:0;color:var(--mute);font-size:14px}
+.card .plus{position:absolute;right:24px;bottom:24px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:16px;color:var(--mute);transition:transform .45s}
+.card:hover .plus{transform:rotate(90deg)}
+@media (max-width:1000px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.cards{grid-template-columns:1fr}}
+
+.more-row{display:flex;justify-content:center;margin-top:56px}
+.more{width:220px;height:64px;border:1px solid rgba(13,22,34,.25);border-radius:999px;display:flex;align-items:center;justify-content:flex-start;padding-left:14px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;transition:background .25s}
+.more:hover{background:#fff}
+
+/* ---------- product ---------- */
+.product{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+.p-card{position:relative;border-radius:28px;overflow:hidden;min-height:520px;background:linear-gradient(160deg,#0b2a3a,#06141d);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.p-card:hover{transform:scale(1.015);box-shadow:0 40px 80px -40px rgba(6,20,29,.8)}
+.p-card .orb{position:absolute;right:-60px;top:50%;width:420px;height:420px;margin-top:-210px;border-radius:50%;background:radial-gradient(circle at 38% 34%,rgba(255,255,255,.9) 0 6%,rgba(191,238,247,.55) 22%,rgba(67,198,222,.35) 48%,rgba(67,198,222,0) 70%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.p-card:hover .orb{transform:translateX(-30px) scale(1.08)}
+.p-card h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:64px;line-height:.95;margin:14px 0 0;max-width:8ch;position:relative}
+.p-card .meta{display:flex;gap:28px;font-size:14px;color:#9fc3d1;position:relative}
+.p-card .meta b{display:block;color:#fff;font-weight:500;font-size:20px}
+.p-card .foot{display:flex;justify-content:space-between;align-items:center;position:relative}
+.p-card .price{font-family:"Instrument Serif",Georgia,serif;font-size:40px}
+.btn-aq{background:var(--aq);color:var(--deep)}
+.btn-aq:hover{background:#fff}
+.side{display:grid;grid-template-rows:1fr 1fr;gap:18px}
+.side .tile{border-radius:28px;background:#fff;border:1px solid var(--line);padding:32px;display:flex;flex-direction:column;justify-content:space-between}
+.side .tile h4{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:34px;margin:0;line-height:1}
+.side .tile p{margin:0;color:var(--mute)}
+.side .tile.aq{background:var(--aq2);border-color:transparent}
+.big-num{font-family:"Instrument Serif",Georgia,serif;font-size:96px;line-height:.9}
+@media (max-width:900px){.product{grid-template-columns:1fr}.p-card h3{font-size:48px}}
+
+/* ---------- quote ---------- */
+.quote{text-align:center;padding:120px 0 160px}
+.quote blockquote{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(34px,4.6vw,68px);line-height:1.05;margin:0 auto;max-width:18ch;letter-spacing:-.015em}
+.quote blockquote em{color:var(--aq)}
+.quote cite{display:block;margin-top:28px;font:12px "JetBrains Mono",monospace;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:#c8d2dc;padding:90px 0 36px;border-radius:36px 36px 0 0}
+footer .big{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(80px,17vw,260px);line-height:.8;color:#fff;letter-spacing:-.03em;margin:0 0 60px}
+footer .grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer h5{font:11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#7d8a98;margin:0 0 18px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer ul a:hover{color:var(--aq)}
+footer .sub{display:flex;gap:10px;margin-top:8px}
+footer input{flex:1;height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;padding:0 20px;font:inherit;max-width:340px}
+.f-btns{display:flex;flex-wrap:wrap;gap:2px;margin-top:36px}
+.f-btns a{height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.22);display:inline-flex;align-items:center;font-size:14px;color:#fff;transition:background .25s}
+.f-btns a:hover{background:rgba(255,255,255,.1)}
+footer .legal{display:flex;justify-content:space-between;gap:20px;padding-top:28px;font-size:13px;color:#7d8a98}
+@media (max-width:800px){footer .grid{grid-template-columns:1fr}.sec-head{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html"><i></i>Lucent</a>
+    <ul>
+      <li><a href="#lenses">Lenses</a></li>
+      <li><a href="#science">Technology</a></li>
+      <li><a href="#features">Comfort</a></li>
+      <li><a href="journal.html">Journal</a></li>
+      <li><a href="#footer">Eye care</a></li>
+    </ul>
+    <div class="right">
+      <a class="btn btn-line" href="#footer">Book an eye test</a>
+      <button class="btn btn-dark" id="findStore">Find a store</button>
+    </div>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')"><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal">Lucent · Daily &amp; monthly lenses</div>
+    <h1 class="reveal">Nothing between you <em>&amp;</em> the light.</h1>
+    <div class="row reveal">
+      <p class="lead">Lenses so thin they disappear on the eye. Four layers, one breath of oxygen, sixteen hours of clear.</p>
+      <a class="scroll-down" href="#science"><span class="dot"></span><span class="s1">Scroll</span><span class="s2">down</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="zoom" id="science">
+  <div class="stage">
+    <div class="iris-bg" id="irisBg"></div>
+    <div class="eye-wrap" id="eyeWrap">
+      <svg viewBox="0 0 1000 560" id="eye" aria-label="An eye">
+        <defs>
+          <radialGradient id="sclera" cx="50%" cy="50%" r="60%">
+            <stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f1f4f6"/><stop offset="1" stop-color="#d9e0e6"/>
+          </radialGradient>
+          <radialGradient id="iris" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#7fe0ef"/><stop offset=".35" stop-color="#3fb2cc"/><stop offset=".75" stop-color="#1b6f8a"/><stop offset="1" stop-color="#0b2a3a"/>
+          </radialGradient>
+          <radialGradient id="lid" cx="50%" cy="50%" r="55%">
+            <stop offset=".6" stop-color="#e9d6cc" stop-opacity="0"/><stop offset="1" stop-color="#c9a796" stop-opacity=".6"/>
+          </radialGradient>
+          <clipPath id="almond"><path d="M80 280 C 260 60, 740 60, 920 280 C 740 500, 260 500, 80 280 Z"/></clipPath>
+        </defs>
+        <rect width="1000" height="560" fill="#efe2da"/>
+        <path d="M60 280 C 250 20, 750 20, 940 280" fill="none" stroke="#caa999" stroke-width="3" opacity=".5"/>
+        <g clip-path="url(#almond)">
+          <rect width="1000" height="560" fill="url(#sclera)"/>
+          <circle cx="500" cy="280" r="170" fill="url(#iris)"/>
+          <g id="fibers"></g>
+          <circle cx="500" cy="280" r="170" fill="none" stroke="#08202c" stroke-width="10" opacity=".55"/>
+          <circle cx="500" cy="280" r="64" fill="#05121a"/>
+          <ellipse cx="452" cy="226" rx="30" ry="20" fill="#fff" opacity=".9"/>
+          <ellipse cx="560" cy="330" rx="10" ry="7" fill="#fff" opacity=".5"/>
+          <rect width="1000" height="560" fill="url(#lid)"/>
+        </g>
+        <path d="M80 280 C 260 60, 740 60, 920 280 C 740 500, 260 500, 80 280 Z" fill="none" stroke="#6f4f43" stroke-width="5"/>
+        <g stroke="#3b2a24" stroke-width="3" stroke-linecap="round" id="lashes"></g>
+      </svg>
+    </div>
+
+    <div class="lens" id="lens">
+      <div class="stack" id="stack">
+        <div class="layer l4"></div>
+        <div class="layer l3"></div>
+        <div class="layer l2"></div>
+        <div class="layer l1"></div>
+      </div>
+    </div>
+    <div class="tags" id="tags">
+      <div class="tag"><b>01</b><div><span>Tear-film coat</span><small>A wetting surface that holds moisture like your own tears.</small></div></div>
+      <div class="tag"><b>02</b><div><span>Silicone hydrogel core</span><small>Lets six times more oxygen reach the cornea.</small></div></div>
+      <div class="tag"><b>03</b><div><span>UV-400 filter</span><small>Blocks 99% of UVB and 96% of UVA rays.</small></div></div>
+      <div class="tag"><b>04</b><div><span>Soft-taper edge</span><small>A 0.08 mm rim you'll never feel when you blink.</small></div></div>
+    </div>
+
+    <div class="cap" id="cap">
+      <div class="eyebrow" id="capEye">01 — The eye</div>
+      <h2 id="capH">Built around the way you see.</h2>
+      <p id="capP">Keep scrolling. We'll take you closer than any optician.</p>
+    </div>
+    <div class="counter" id="counter">000%</div>
+  </div>
+</section>
+
+<section class="pad" id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Why Lucent</div><h2>Comfort you forget you're wearing.</h2></div>
+      <p>Every Lucent lens is moulded in one piece, then finished by hand-calibrated machines in Ireland.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div><div class="num">01</div></div>
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d1622" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M6 12h12M12 6v12"/></svg></div>
+        <div><h3>Breathable</h3><p>140 Dk/t oxygen flow.</p></div>
+        <span class="plus">+</span>
+      </article>
+      <article class="card">
+        <div><div class="num">02</div></div>
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d1622" stroke-width="1.4"><path d="M12 3s7 7 7 12a7 7 0 0 1-14 0c0-5 7-12 7-12z"/></svg></div>
+        <div><h3>16h moisture</h3><p>Stays wet from coffee to last train.</p></div>
+        <span class="plus">+</span>
+      </article>
+      <article class="card">
+        <div><div class="num">03</div></div>
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d1622" stroke-width="1.4"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div>
+        <div><h3>UV-400</h3><p>Class 1 sun protection.</p></div>
+        <span class="plus">+</span>
+      </article>
+      <article class="card">
+        <div><div class="num">04</div></div>
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d1622" stroke-width="1.4"><rect x="4" y="4" width="16" height="16" rx="8"/><path d="M8 12h8"/></svg></div>
+        <div><h3>Daily or monthly</h3><p>One fit, two rhythms.</p></div>
+        <span class="plus">+</span>
+      </article>
+    </div>
+    <div class="more-row"><a class="more" href="journal.html">More</a></div>
+  </div>
+</section>
+
+<section class="pad" id="lenses" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">The range</div><h2>Meet Daily Air.</h2></div>
+      <p>Our thinnest lens yet. Thirty in a box, recyclable blister, zero plastic film.</p>
+    </div>
+    <div class="product">
+      <div class="p-card" id="productCard">
+        <div class="orb"></div>
+        <div>
+          <div class="eyebrow" style="color:#7fb8c9">New · 1-day</div>
+          <h3>Lucent Daily Air</h3>
+        </div>
+        <div class="meta"><div><b>0.07 mm</b>centre</div><div><b>58%</b>water</div><div><b>−12 to +8</b>powers</div></div>
+        <div class="foot">
+          <div class="price">€29<span style="font-size:18px;color:#9fc3d1"> / 30 lenses</span></div>
+          <a class="btn btn-aq" href="#footer" id="shopBtn">Shop now</a>
+        </div>
+      </div>
+      <div class="side">
+        <div class="tile aq"><div class="eyebrow">Wearers</div><div><div class="big-num">2.4M</div><p>people in 31 countries.</p></div></div>
+        <div class="tile"><h4>Free trial pair at any partner optician.</h4><p>Bring a prescription under two years old.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <blockquote>“By lunchtime I'd <em>forgotten</em> I had them in.”</blockquote>
+    <cite>Mara K. · wearer since 2023</cite>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="wrap">
+    <div class="big">Lucent</div>
+    <div class="grid">
+      <div>
+        <h5>Newsletter</h5>
+        <p style="margin:0 0 14px;max-width:360px">Eye-care notes, once a month. No spam, just clarity.</p>
+        <div class="sub"><input placeholder="Your email"><button class="btn btn-aq">Subscribe</button></div>
+        <div class="f-btns">
+          <a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Contact us</a><a href="#">Careers</a><a href="#">Press kit</a>
+        </div>
+      </div>
+      <div><h5>Lenses</h5><ul><li><a href="#lenses">Daily Air</a></li><li><a href="#lenses">Monthly Pro</a></li><li><a href="#lenses">Toric</a></li><li><a href="#lenses">Multifocal</a></li></ul></div>
+      <div><h5>Help</h5><ul><li><a href="journal.html">Journal</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">FAQ</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Lucent Optics Ltd.</span><span>Privacy · Terms · Cookies</span></div>
+  </div>
+</footer>
+
+<script>
+// iris fibres and lashes
+(function(){
+  const g=document.getElementById('fibers');let s='';
+  for(let i=0;i<180;i++){const a=i/180*Math.PI*2+(Math.random()-.5)*.03;const r1=68+Math.random()*10,r2=120+Math.random()*48;
+    const c=Math.random()<.5?'#bff3fb':'#0c4a60';const o=(.15+Math.random()*.35).toFixed(2);
+    s+=`<line x1="${500+Math.cos(a)*r1}" y1="${280+Math.sin(a)*r1}" x2="${500+Math.cos(a)*r2}" y2="${280+Math.sin(a)*r2}" stroke="${c}" stroke-opacity="${o}" stroke-width="${(Math.random()*1.6+.4).toFixed(2)}"/>`;}
+  g.innerHTML=s;
+  const L=document.getElementById('lashes');let t='';
+  for(let i=0;i<34;i++){const u=.08+i/33*.84;const x=(1-u)**3*80+3*(1-u)**2*u*260+3*(1-u)*u*u*740+u**3*920;
+    const y=(1-u)**3*280+3*(1-u)**2*u*60+3*(1-u)*u*u*60+u**3*280;const dx=(u-.5)*60,len=26+Math.sin(u*Math.PI)*22;
+    t+=`<path d="M${x} ${y} q ${dx*.3} ${-len*.6} ${dx} ${-len}" fill="none"/>`;}
+  L.innerHTML=t;
+})();
+
+// scroll-driven zoom then lens split
+const zoom=document.querySelector('.zoom'),eyeWrap=document.getElementById('eyeWrap'),lens=document.getElementById('lens'),
+  irisBg=document.getElementById('irisBg'),layers=[...document.querySelectorAll('.layer')],tags=[...document.querySelectorAll('.tag')],
+  counter=document.getElementById('counter'),capEye=document.getElementById('capEye'),capH=document.getElementById('capH'),capP=document.getElementById('capP');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+let lastStep=-1;
+function frame(){
+  const r=zoom.getBoundingClientRect(),total=zoom.offsetHeight-innerHeight;
+  const p=clamp(-r.top/total);
+  // 0-.42 zoom into eye
+  const z=ease(clamp(p/.42));
+  eyeWrap.style.transform=`scale(${1+z*11})`;
+  eyeWrap.style.opacity=1-clamp((p-.32)/.1);
+  irisBg.style.opacity=clamp((p-.28)/.12);
+  // .4-.5 lens appears ; .5-.9 split
+  const ap=clamp((p-.4)/.1);
+  lens.style.opacity=ap;
+  const sp=ease(clamp((p-.5)/.35));
+  layers.forEach((l,i)=>{l.style.transform=`translateZ(${(i-1.5)*sp*120}px) scale(${.85+ap*.15})`;});
+  document.getElementById('stack').style.transform=`rotateX(${62*Math.max(ap*.3+sp*.7,.15)}deg) rotateZ(${-18*sp}deg)`;
+  tags.forEach((t,i)=>t.classList.toggle('on',sp>.25+i*.17));
+  counter.textContent=String(Math.round(p*100)).padStart(3,'0')+'%';
+  const step=p<.36?0:p<.5?1:2;
+  if(step!==lastStep){lastStep=step;
+    const C=[['01 — The eye','Built around the way you see.','Keep scrolling. We\'ll take you closer than any optician.'],
+             ['02 — The iris','Closer than a blink.','At this scale a Lucent lens is thinner than a tear.'],
+             ['03 — The lens','Four layers. One feel.','Each layer does a single job, so together they feel like nothing.']][step];
+    capEye.textContent=C[0];capH.textContent=C[1];capP.textContent=C[2];
+    document.getElementById('cap').style.color=step?'#e6f6fa':'';
+    capP.style.color=step?'#8fb3c2':'';counter.style.color=step?'#8fb3c2':'';
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// find a store
+document.getElementById('findStore').addEventListener('click',()=>{location.replace('stores.html')});
+</script>
+</body>
+</html>
