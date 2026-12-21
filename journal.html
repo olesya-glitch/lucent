@@ -19,6 +19,9 @@
 <meta name="twitter:description" content="Read the Lucent Journal: practical eye-care tips, the science behind contact lenses and wearer stories, such as how long you can really wear a daily lens.">
 <meta name="twitter:image" content="https://olesya-glitch.github.io/lucent/img/og-image.jpg">
 <meta name="claude:search" content="Journal page of the Lucent contact lens site with filter chips and article cards. Practice build for QA testing.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f5f7;--ink:#0d1622;--mute:#6b7785;--line:#dde3ea;--aq:#43c6de;--aq2:#bfeef7}
@@ -33,7 +36,7 @@ a{color:inherit;text-decoration:none}
 .eyebrow{font:12px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(64px,10vw,150px);line-height:.9;letter-spacing:-.025em;margin:18px 0 0}
 .head{padding:90px 0 60px;border-bottom:1px solid var(--line)}
-.filters{display:flex;gap:8px;margin-top:30px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
 .filters span{padding:8px 16px;border-radius:999px;border:1px solid var(--line);font-size:14px}
 .filters span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:50px 0 200px}
