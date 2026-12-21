@@ -4,6 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Find a store — Lucent</title>
+<meta name="description" content="Search Lucent opticians by city or postcode, see addresses, distance and opening hours for each store in Dublin, and pick the one closest to you on the map.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lucent">
+<meta property="og:title" content="Find a Lucent optician near you">
+<meta property="og:description" content="Search Lucent opticians by city or postcode, see addresses, distance and opening hours for each store in Dublin, and pick the one closest to you on the map.">
+<meta property="og:url" content="https://olesya-glitch.github.io/lucent/stores.html">
+<meta property="og:image" content="https://olesya-glitch.github.io/lucent/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lucent logo and the headline Nothing between you and the light, next to a large aqua iris">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Find a Lucent optician near you">
+<meta name="twitter:description" content="Search Lucent opticians by city or postcode, see addresses, distance and opening hours for each store in Dublin, and pick the one closest to you on the map.">
+<meta name="twitter:image" content="https://olesya-glitch.github.io/lucent/img/og-image.jpg">
+<meta name="claude:search" content="Store finder page for Lucent opticians with a search field, a list of Dublin stores and a stylised map with pins. Practice build for QA testing.">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f5f7;--ink:#0d1622;--mute:#6b7785;--line:#dde3ea;--aq:#43c6de;--aq2:#bfeef7;--deep:#0b2a3a}
@@ -31,6 +46,8 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(
 .pin{position:absolute;width:26px;height:26px;border-radius:50% 50% 50% 0;background:var(--ink);transform:rotate(-45deg);box-shadow:0 6px 14px rgba(0,0,0,.2)}
 .pin::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--aq)}
 @media (max-width:900px){.layout{grid-template-columns:1fr}.map{min-height:380px}}
+.site-foot{border-top:1px solid var(--line);padding:24px 0 32px;font-size:13px;color:var(--mute)}
+.site-foot a{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -58,5 +75,6 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(
       <div class="pin" style="left:78%;top:80%"></div>
     </div>
   </div>
+<footer class="site-foot"><div class="wrap">© 2026 Lucent Optics Ltd. · <a href="privacy.html">Privacy Policy</a></div></footer>
 </body>
 </html>
